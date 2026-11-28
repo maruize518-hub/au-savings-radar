@@ -1,0 +1,36 @@
+name: Sync AU Bank Savings Rates (CDR API)
+
+on:
+  schedule:
+    - cron: '0 21,9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run CDR API sync script
+        run: python3 sync_cdr_rates.py
+
+      - name: Commit updated rates.json if changed
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          if [ -n "$(git status --porcelain rates.json)" ]; then
+            git add rates.json
+            git commit -m "chore: auto-update AU bank savings rates via CDR API"
+            git push
+          else
+            echo "No rate changes detected."
+          fi
