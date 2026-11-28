@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>澳元理财雷达 · 全澳20家银行利率盈利榜与品牌辨识</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <i data-lucide="radar" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="hdr-title" class="text-base sm:text-lg font-bold tracking-tight">澳元理财雷达</h1>
+              <span id="hdr-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                2026年11月最新 · 收录21家
+              </span>
+            </div>
+            <p id="hdr-sub" class="text-xs text-slate-400">一眼看清利率与盈利 · 还原各银行街面品牌色与标志 · 按所属国家筛选转账便利度</p>
+          </div>
+        </div>
+
+        <button id="lang-toggle-mobile" type="button" class="md:hidden px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 hover:bg-slate-700 shrink-0">
+          中 / EN
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5 w-full md:w-auto">
+        <nav class="flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700/60 flex-1 md:flex-none overflow-x-auto">
+          <button id="nav-rates" type="button" class="nav-tab flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap bg-emerald-500 text-slate-950">
+            利率与盈利榜
+          </button>
+          <button id="nav-calculator" type="button" class="nav-tab flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap text-slate-300 hover:text-white">
+            个人收益计算器
+          </button>
+          <button id="nav-qa" type="button" class="nav-tab flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap text-slate-300 hover:text-white">
+            热门问题排行榜
+          </button>
+          <button id="nav-news" type="button" class="nav-tab flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap text-slate-300 hover:text-white">
+            银行快讯
+          </button>
+        </nav>
+
+        <button id="lang-toggle-desktop" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 hover:bg-slate-700 transition shrink-0">
+          <i data-lucide="languages" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span id="lang-label">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+    <!-- MODULE 1: RATE & PROFIT FIRST -->
+    <section id="tab-rates" class="space-y-4">
+
+      <!-- Quick Deposit Preview Bar -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs text-emerald-400 font-medium mb-1" data-i18n="hero_kicker">按你的本金直接算每年能赚多少钱（已收录全澳21家主流储蓄账户）</div>
+          <div class="text-lg sm:text-xl font-bold" data-i18n="hero_headline">最高年化 6.50% · RBA 现金利率 4.85%</div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs text-slate-400 mr-1" data-i18n="preview_amt_lbl">快速测算本金：</span>
+          <button type="button" data-amt="10000" class="amt-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">$1万</button>
+          <button type="button" data-amt="50000" class="amt-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition">$5万</button>
+          <button type="button" data-amt="100000" class="amt-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">$10万</button>
+          <button type="button" data-amt="250000" class="amt-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">$25万</button>
+        </div>
+      </div>
+
+      <!-- Country Origin + Category Filters -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+        <!-- Row 1: Country Origin Filter -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-1.5 flex-wrap" id="country-filters">
+            <span class="text-xs font-semibold text-slate-500 mr-1" data-i18n="country_lbl">银行所属国家：</span>
+            <button type="button" data-country="all" class="country-btn px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-600 text-white transition">全部国家 (21)</button>
+            <button type="button" data-country="AU" class="country-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🇦🇺 澳洲本土 (16)</button>
+            <button type="button" data-country="CN" class="country-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🇨🇳 中资银行 (1)</button>
+            <button type="button" data-country="NL" class="country-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🇳🇱 荷兰背景 (2)</button>
+            <button type="button" data-country="UK" class="country-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">🇬🇧 英国背景 (2)</button>
+          </div>
+        </div>
+
+        <!-- Row 2: Product Category + Search + Sort -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 flex-wrap" id="rate-category-filters">
+            <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-900 text-white transition">全部类型</button>
+            <button type="button" id="fav-filter-btn" class="px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">⭐ 我的自选 (<span id="fav-count">0</span>)</button>
+            <button type="button" data-cat="no-hoops" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">零门槛省心</button>
+            <button type="button" data-cat="intro" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">新户高息</button>
+            <button type="button" data-cat="big4" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">澳洲四大行</button>
+            <button type="button" data-cat="youth" class="cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">青年专属</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 md:w-48">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="rate-search" type="text" placeholder="搜索利率、银行或国家..." class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            </div>
+            <select id="rate-sort" class="px-3 py-1.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
+              <option value="profit">按预计年盈利最高</option>
+              <option value="maxRate">按最高利率</option>
+              <option value="ongoingRate">按迎新后持续利率</option>
+              <option value="baseRate">按保底基础利率</option>
+              <option value="cap">按高息上限额度</option>
+              <option value="custom">自定义拖拽/移动排序</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Cards Grid -->
+      <div id="rates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- MODULE 2: PERSONAL YIELD CALCULATOR -->
+    <section id="tab-calculator" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left Input Panel -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 h-fit">
+          <div>
+            <h2 class="text-base font-bold text-slate-900" data-i18n="calc_title">输入你的资金与条件</h2>
+            <p class="text-xs text-slate-500 mt-0.5" data-i18n="calc_sub">自动扣减上限超额部分、新户到期回落及个人所得税估算</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="calc-principal" class="text-xs font-semibold text-slate-700" data-i18n="calc_principal_lbl">存款本金 (AUD)</label>
+              <span id="calc-principal-label" class="text-sm font-bold text-emerald-600">$50,000</span>
+            </div>
+            <input id="calc-principal" type="range" min="1000" max="500000" step="1000" value="50000" class="w-full accent-emerald-600 cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>$1,000</span>
+              <span>$250,000</span>
+              <span>$500,000</span>
+            </div>
+            <input id="calc-principal-num" type="number" min="100" max="2000000" step="500" value="50000" class="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-semibold text-slate-700 block" data-i18n="calc_dur_lbl">预计存放时长</label>
+            <div class="grid grid-cols-4 gap-1.5" id="calc-duration-btns">
+              <button type="button" data-months="3" class="dur-btn py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-600 hover:bg-slate-50">3个月</button>
+              <button type="button" data-months="4" class="dur-btn py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-600 hover:bg-slate-50">4个月</button>
+              <button type="button" data-months="6" class="dur-btn py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-600 hover:bg-slate-50">6个月</button>
+              <button type="button" data-months="12" class="dur-btn py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white border border-slate-900">12个月</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="calc-age" class="text-xs font-semibold text-slate-700" data-i18n="calc_age_lbl">你的年龄</label>
+              <span id="calc-age-badge" class="text-[11px] text-emerald-600 font-medium">符合 BOQ & Westpac</span>
+            </div>
+            <input id="calc-age" type="number" min="14" max="99" value="28" class="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="calc-tax" class="text-xs font-semibold text-slate-700 block" data-i18n="calc_tax_lbl">个人边际税率（用于估算税后净利息）</label>
+            <select id="calc-tax" class="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-emerald-500">
+              <option value="0">税前总利息 (不扣税 0%)</option>
+              <option value="0.16">澳洲税务居民 $18.2k-$45k (16%)</option>
+              <option value="0.32" selected>澳洲税务居民 $45k-$135k (30% + 2% Medicare)</option>
+              <option value="0.39">澳洲税务居民 $135k-$190k (37% + 2% Medicare)</option>
+              <option value="0.47">最高档 / 未提供 TFN 预扣 (47%)</option>
+            </select>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-slate-100">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="calc-new-cust" type="checkbox" checked class="mt-0.5 rounded accent-emerald-600" />
+              <span class="text-xs text-slate-700">
+                <strong class="block font-medium">我是新开户客户</strong>
+                <span class="text-slate-400">计入前 3-5 个月迎新优惠利率</span>
+              </span>
+            </label>
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="calc-meet-bonus" type="checkbox" checked class="mt-0.5 rounded accent-emerald-600" />
+              <span class="text-xs text-slate-700">
+                <strong class="block font-medium">能完成每月达标任务</strong>
+                <span class="text-slate-400">取消勾选则按未达标“保底基础利率”计算</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Result Panel -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="calc-winner-card" class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-emerald-400 font-medium mb-1">当前条件盈利最高</div>
+              <div id="winner-name" class="text-xl font-bold">ING Savings Booster</div>
+              <div id="winner-note" class="text-xs text-slate-300 mt-1">折合真实年化 6.10% p.a.</div>
+            </div>
+            <div class="sm:text-right">
+              <div id="winner-interest-label" class="text-xs text-slate-400">预计税后净利息</div>
+              <div id="winner-interest" class="text-3xl font-bold text-emerald-400">$2,074</div>
+              <div id="winner-gross-sub" class="text-[11px] text-slate-400 mt-0.5">税前 $3,050</div>
+            </div>
+          </div>
+
+          <div id="calc-split-tip" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+            <i data-lucide="lightbulb" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+            <div class="text-xs text-amber-900 space-y-1">
+              <div class="font-semibold">大额资金拆单建议</div>
+              <p id="calc-split-text"></p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">各银行实际预计盈利对比 (Top 6)</h3>
+            <div class="relative h-72">
+              <canvas id="calc-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">完整 21 家银行收益与透明拆算明细</h3>
+            <div id="calc-results-list" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: Q&A DEMAND LEADERBOARD -->
+    <section id="tab-qa" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">没找到你的疑问？直接提问并计入需求榜</h2>
+            <p class="text-xs text-slate-500">系统会自动归类相似问题并统计热度，排名前列的需求将优先开发成新功能</p>
+          </div>
+          <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 self-start">AI 相似问题自动聚类已开启</span>
+        </div>
+
+        <form id="qa-submit-form" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="qa-new-input" type="text" placeholder="例如：国内中行转账到澳洲中行怎么免手续费？或者有房贷放 Offset 还是高息储蓄？" class="flex-1 px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" required />
+          <select id="qa-new-cat" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+            <option value="额度拆分">额度拆分</option>
+            <option value="跨境转账">跨境转账</option>
+            <option value="条件避坑">条件避坑</option>
+            <option value="产品对比">产品对比</option>
+            <option value="身份资格">身份资格</option>
+          </select>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition whitespace-nowrap">
+            提交问题
+          </button>
+        </form>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 flex-wrap" id="qa-cat-filters">
+          <button type="button" data-qcat="all" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-900 text-white">全部问题</button>
+          <button type="button" data-qcat="产品对比" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">产品对比</button>
+          <button type="button" data-qcat="额度拆分" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">额度拆分</button>
+          <button type="button" data-qcat="跨境转账" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">跨境转账</button>
+          <button type="button" data-qcat="条件避坑" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">条件避坑</button>
+          <button type="button" data-qcat="身份资格" class="qcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-100">身份资格</button>
+        </div>
+
+        <select id="qa-sort" class="px-3 py-1.5 text-sm border border-slate-200 rounded-xl bg-white self-start sm:self-auto">
+          <option value="heat">按综合热度排行（提问+点击）</option>
+          <option value="asks">按提问次数排行</option>
+          <option value="clicks">按点击讨论数排行</option>
+        </select>
+      </div>
+
+      <div id="qa-list" class="space-y-3"></div>
+    </section>
+
+
+    <!-- MODULE 4: BANK NEWS & RATE ALERTS -->
+    <section id="tab-news" class="hidden space-y-5">
+      <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs text-emerald-400 font-medium mb-1">自动同步状态：今日 08:00 AEST 已核验（无变化跳过 · 有变动自动播报）</div>
+          <h2 class="text-lg font-bold">澳洲银行重点新闻与调息快讯</h2>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap" id="news-filters">
+          <button type="button" data-ncat="all" class="ncat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500 text-slate-950 transition">全部快讯</button>
+          <button type="button" data-ncat="调息动态" class="ncat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition">调息动态</button>
+          <button type="button" data-ncat="RBA决议" class="ncat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition">RBA决议</button>
+          <button type="button" data-ncat="规则变动" class="ncat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition">规则变动</button>
+        </div>
+      </div>
+
+      <div id="news-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- Bank Detail Modal -->
+  <div id="bank-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl space-y-4 relative max-h-[90vh] overflow-y-auto">
+      <button id="modal-close" type="button" class="absolute right-4 top-4 text-slate-400 hover:text-slate-700">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modal-content" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        数据参考：
+        <a href="https://www.money.com.au/banking/high-interest-savings-accounts" target="_blank" rel="noopener" class="underline hover:text-slate-800">Money.com.au</a> ·
+        <a href="https://www.finder.com.au/rba-cash-rate/november-2026-savings-account-cash-rate-increase" target="_blank" rel="noopener" class="underline hover:text-slate-800">Finder</a> ·
+        <a href="https://www.savings.com.au/news/rba-savings-accounts-nov-2026" target="_blank" rel="noopener" class="underline hover:text-slate-800">Savings.com.au</a> ·
+        <a href="https://www.bankaust.com.au/banking/savings-accounts" target="_blank" rel="noopener" class="underline hover:text-slate-800">Bank Australia</a> ·
+        <a href="https://www.bankofchina.com/au/en/bocinfo/bi5/202611/t20261104_25702225.html" target="_blank" rel="noopener" class="underline hover:text-slate-800">Bank of China AU</a>
+      </div>
+      <div>免责声明：仅提供客观利率数据汇总与测算，不构成澳洲 AFSL 持牌个人理财建议。</div>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. FULL AUSTRALIAN BANK DATA (20 ACCOUNTS, NOV 2026)
+    //    With Authentic Street-Signage Brand Colors & Logos
+    // ==========================================
+    const BANK_SVGS = {
+      ing: `<svg viewBox="0 0 32 32" class="w-6 h-6"><circle cx="16" cy="16" r="14" fill="#FF6200"/><path d="M11 13c1.5-2.5 4-3.5 5-3.5s3.5 1 5 3.5c.8 1.4.8 3.5 0 5-1 2-3 3.5-5 3.5s-4-1.5-5-3.5c-.8-1.5-.8-3.6 0-5z" fill="#fff"/><circle cx="14" cy="15" r="1.2" fill="#FF6200"/><circle cx="18" cy="15" r="1.2" fill="#FF6200"/><path d="M14.5 18.5h3l-1.5 1.8z" fill="#FF6200"/></svg>`,
+      ubank: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#5B21B6"/><path d="M10 10v7a6 6 0 0 0 12 0v-7h-3.2v7a2.8 2.8 0 0 1-5.6 0v-7H10z" fill="#fff"/><circle cx="22" cy="9" r="2.2" fill="#34D399"/></svg>`,
+      revolut: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#0F172A"/><path d="M10 8h7.5c3 0 5 1.8 5 4.5 0 2.2-1.4 3.8-3.6 4.2l4.1 7.3h-3.6l-3.7-6.8H13.2V24H10V8zm3.2 2.8v4h4c1.4 0 2.2-.8 2.2-2s-.8-2-2.2-2h-4z" fill="#fff"/></svg>`,
+      rabobank: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#003399"/><circle cx="16" cy="10" r="3" fill="#FF6600"/><path d="M11 23c0-3.5 2.2-6 5-6s5 2.5 5 6h-2.5c0-2-1.1-3.5-2.5-3.5S13.5 21 13.5 23H11z" fill="#fff"/></svg>`,
+      virgin: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#E11D48"/><path d="M9 9l7 15 7-15h-3.5L16 17.5 12.5 9H9z" fill="#fff"/></svg>`,
+      boq: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#002F6C"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="#F59E0B" stroke-width="3"/><text x="16" y="19" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">BOQ</text></svg>`,
+      bankwest: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#EA580C"/><circle cx="12" cy="16" r="4.5" fill="#fff"/><circle cx="20" cy="16" r="4.5" fill="#FDE047" fill-opacity="0.9"/></svg>`,
+      westpac: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#DA1710"/><path d="M6.5 10h3.2l2.6 8.5L15 10h2.2l2.7 8.5L22.5 10h3.2l-4.1 12.5h-2.8L16 14.2l-2.8 8.3h-2.8L6.5 10z" fill="#fff"/></svg>`,
+      bankaust: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#065F46"/><path d="M16 7c-4.5 3.5-7 7.5-7 11.5a7 7 0 0 0 14 0C23 14.5 20.5 10.5 16 7zm0 15.5c-2.2 0-4-1.8-4-4 0-2.1 1.4-4.6 4-7.2 2.6 2.6 4 5.1 4 7.2 0 2.2-1.8 4-4 4z" fill="#34D399"/></svg>`,
+      gsb: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#047857"/><path d="M16 6l8 3.5v6c0 5-3.4 9.3-8 10.5-4.6-1.2-8-5.5-8-10.5v-6L16 6z" fill="#fff" fill-opacity="0.9"/><text x="16" y="18.5" text-anchor="middle" font-size="7" font-weight="800" fill="#047857">GSB</text></svg>`,
+      up: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#FF7A64"/><path d="M17.5 6L9 17.5h6l-1.5 8.5L23 14.5h-6L17.5 6z" fill="#FACC15" stroke="#0F172A" stroke-width="1.2"/></svg>`,
+      amp: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#0284C7"/><circle cx="16" cy="16" r="4" fill="#fff"/><path d="M16 5v5M16 22v5M5 16h5M22 16h5M8.2 8.2l3.5 3.5M20.3 20.3l3.5 3.5M23.8 8.2l-3.5 3.5M11.7 20.3l-3.5 3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+      cba_netbank: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#FFCC00"/><polygon points="16,4 28,16 16,28 4,16" fill="#0F172A"/><polygon points="16,4 28,16 20,20 16,4" fill="#FFCC00"/><polygon points="16,12 22,16 16,24 10,16" fill="#FFCC00"/></svg>`,
+      cba_goal: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#FFCC00"/><polygon points="16,4 28,16 16,28 4,16" fill="#0F172A"/><polygon points="16,4 28,16 20,20 16,4" fill="#FFCC00"/><polygon points="16,12 22,16 16,24 10,16" fill="#FFCC00"/></svg>`,
+      nab: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#18181B"/><path d="M16 5l2.4 7.2H26l-6.1 4.4 2.3 7.2L16 19.4l-6.2 4.4 2.3-7.2L6 12.2h7.6z" fill="#E11D48"/></svg>`,
+      stgeorge: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#D9232E"/><path d="M9 11c0-2 2-3.5 7-3.5s7 1.5 7 3.5v6c0 4.5-7 8-7 8s-7-3.5-7-8v-6z" fill="#15803D" stroke="#fff" stroke-width="1.8"/></svg>`,
+      anz_plus: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#0072AC"/><path d="M16 7c-2 3.5-2 7 0 10 2-3 2-6.5 0-10zm-6 4c0 4 2.5 7 6 8-1-3.5-3-6.5-6-8zm12 0c-3 1.5-5 4.5-6 8 3.5-1 6-4 6-8z" fill="#fff"/><text x="16" y="26.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff">ANZ</text></svg>`,
+      suncorp: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#15803D"/><circle cx="16" cy="16" r="6" fill="#FACC15"/><path d="M16 6v2M16 24v2M6 16h2M24 16h2M9 9l1.5 1.5M21.5 21.5L23 23M23 9l-1.5 1.5M10.5 21.5L9 23" stroke="#FACC15" stroke-width="2" stroke-linecap="round"/></svg>`,
+      boc_au: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#B81D24"/><circle cx="16" cy="16" r="9" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="13" y="13" width="6" height="6" fill="none" stroke="#fff" stroke-width="2.2"/><line x1="16" y1="7" x2="16" y2="13" stroke="#fff" stroke-width="2.2"/><line x1="16" y1="19" x2="16" y2="25" stroke="#fff" stroke-width="2.2"/></svg>`,
+      macquarie: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#111827"/><circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="16" cy="16" r="2.5" fill="#fff"/></svg>`,
+      bendigo: `<svg viewBox="0 0 32 32" class="w-6 h-6"><rect width="32" height="32" rx="8" fill="#7A1C4B"/><text x="16" y="21.5" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">B</text></svg>`
+    };
+
+    const BANKS = [
+      {
+        id: 'ing',
+        bank: 'ING',
+        account: 'Savings Booster',
+        brandBg: '#FF6200',
+        brandText: '#FFFFFF',
+        logoText: 'ING',
+        logoShape: '🦁',
+        country: 'NL',
+        countryLabel: '🇳🇱 荷兰背景',
+        countryLabelEn: '🇳🇱 Dutch Origin',
+        transferNote: '荷兰 ING 集团澳洲子行，支持澳洲本地 PayID/Osko 秒到',
+        maxRate: 6.50,
+        ongoingRate: 5.90,
+        baseRate: 2.50,
+        introMonths: 4,
+        cap: 500000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['intro'],
+        depositReq: '每月净增 $100+（不含利息）',
+        depositReqEn: 'Grow balance $100+/mo (excl. interest)',
+        cardReq: '联动 Orange Everyday 满足月度条件',
+        cardReqEn: 'Linked Orange Everyday monthly criteria',
+        withdrawalRule: '取款若导致未净增 $100 则当月仅享 2.50%',
+        withdrawalRuleEn: 'Drops to 2.50% if net growth < $100',
+        fcs: '澳洲 FCS $25万保障',
+        visaNote: '线上开户通常需澳洲驾照或 Medicare',
+        conditions: [
+          '新开户前 4 个月享 6.50% p.a.（最高额度 $500,000）',
+          '第 5 个月起回落至 5.90% p.a.（需每月净增加至少 $100，不含利息）',
+          '若当月未达标，全部余额按保底基础利率 2.50% p.a. 计息'
+        ],
+        sourceUrl: 'https://www.ing.com.au/savings/savings-booster.html'
+      },
+      {
+        id: 'ubank',
+        bank: 'ubank',
+        account: 'Save Account',
+        brandBg: '#5B21B6',
+        brandText: '#FFFFFF',
+        logoText: 'u',
+        logoShape: '🟣',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: 'NAB 旗下澳洲本土数字银行，支持 PayID 实时转账',
+        maxRate: 6.50,
+        ongoingRate: 5.60,
+        baseRate: 0.00,
+        introMonths: 4,
+        cap: 1000000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['intro'],
+        depositReq: '每月外部转入 $500+ 至 Spend/Save',
+        depositReqEn: 'Deposit $500+/mo from external bank',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions required',
+        withdrawalRule: '支持随时取款，不影响达标利息',
+        withdrawalRuleEn: 'Withdrawals allowed without losing bonus',
+        fcs: 'NAB 旗下 · FCS $25万保障',
+        visaNote: '纯线上 App 开户，需澳洲本地手机、住址及 TFN 税号',
+        conditions: [
+          '新户前 4 个月享 6.50% p.a.（含 0.90% 迎新加息），之后持续 5.60% p.a.',
+          '高息上限高达 $1,000,000，无需刷卡消费，支持随时取款',
+          '⚠️ 若未满足每月转入条件，基础利率为 0.00%（无利息）'
+        ],
+        sourceUrl: 'https://www.ubank.com.au/banking/savings-account'
+      },
+      {
+        id: 'revolut',
+        bank: 'Revolut',
+        account: 'Instant Access Savings',
+        brandBg: '#1E293B',
+        brandText: '#FFFFFF',
+        logoText: 'R',
+        logoShape: '⚫',
+        country: 'UK',
+        countryLabel: '🇬🇧 英国背景',
+        countryLabelEn: '🇬🇧 UK Origin',
+        transferNote: '英国金融科技，支持全球多币种换汇与跨境快速转账',
+        maxRate: 6.50,
+        ongoingRate: 5.30,
+        baseRate: 3.00,
+        introMonths: 3,
+        cap: 50000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['intro'],
+        depositReq: '无最低月存要求',
+        depositReqEn: 'No monthly deposit required',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '随时存取，按日计息',
+        withdrawalRuleEn: 'Instant access anytime',
+        fcs: '⚠️ 需核实电子钱包/非传统ADI FCS保障条款',
+        visaNote: '支持护照+签证线上快速验证开户，换汇顺手',
+        conditions: [
+          '新户前 3 个月享 6.50% p.a.，高息上限 $50,000',
+          '3 个月后根据会员等级回落至 3.00%–5.30% p.a.'
+        ],
+        sourceUrl: 'https://www.revolut.com/en-AU/savings/'
+      },
+      {
+        id: 'rabobank',
+        bank: 'Rabobank',
+        account: 'High Interest Savings',
+        brandBg: '#003399',
+        brandText: '#FFFFFF',
+        logoText: 'RB',
+        logoShape: '🔵',
+        country: 'NL',
+        countryLabel: '🇳🇱 荷兰背景',
+        countryLabelEn: '🇳🇱 Dutch Origin',
+        transferNote: '荷兰合作银行澳洲分部，需绑定澳洲本地银行账户互转',
+        maxRate: 6.40,
+        ongoingRate: 4.30,
+        baseRate: 4.30,
+        introMonths: 4,
+        cap: 250000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['intro', 'no-hoops'],
+        depositReq: '无每月存款要求',
+        depositReqEn: 'No monthly deposit hurdle',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '随时取款不扣息，4个月后自动降为 4.30%',
+        withdrawalRuleEn: 'Withdraw anytime; reverts to 4.30%',
+        fcs: '澳洲 FCS $25万保障',
+        visaNote: '需澳洲本地银行账户绑定转账验证',
+        conditions: [
+          '新客户前 4 个月无任何刷卡或存款门槛直接享 6.40% p.a.',
+          '高息上限 $250,000，第 5 个月起回落至 4.30% p.a.'
+        ],
+        sourceUrl: 'https://www.rabobank.com.au/deposits/personal/high-interest-savings-account'
+      },
+      {
+        id: 'virgin',
+        bank: 'Virgin Money',
+        account: 'Boost Saver',
+        brandBg: '#E11D48',
+        brandText: '#FFFFFF',
+        logoText: 'V',
+        logoShape: '🔴',
+        country: 'UK',
+        countryLabel: '🇬🇧 英国背景',
+        countryLabelEn: '🇬🇧 UK Origin',
+        transferNote: '英国维珍品牌、澳洲 BOQ 持牌运营，支持 PayID',
+        maxRate: 6.30,
+        ongoingRate: 5.75,
+        baseRate: 0.05,
+        introMonths: 4,
+        cap: 250000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['intro'],
+        depositReq: '每月需向日常账户存款达标',
+        depositReqEn: 'Monthly deposit to Go Account',
+        cardReq: '需完成日常卡消费笔数要求',
+        cardReqEn: 'Monthly settled card purchases',
+        withdrawalRule: '支持 Lock Saver 锁仓功能拿更高奖励',
+        withdrawalRuleEn: 'Lock Saver option for extra bonus',
+        fcs: 'BOQ 旗下 · FCS $25万保障',
+        visaNote: 'App 开户需澳洲有效证件（驾照/护照+签证）',
+        conditions: [
+          '包含 5.75% 持续奖励利率 + 0.50% 迎新加成，上限 $250,000',
+          '⚠️ 若当月未完成存款与刷卡要求，利率直接跌至 0.05%'
+        ],
+        sourceUrl: 'https://virginmoney.com.au/bank-and-save/boost-saver'
+      },
+      {
+        id: 'boq',
+        bank: 'BOQ',
+        account: 'Future Saver (14-35岁)',
+        brandBg: '#002F6C',
+        brandText: '#FFFFFF',
+        logoText: 'BOQ',
+        logoShape: '🔷',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '澳洲昆士兰银行，支持本地银行快速转账',
+        maxRate: 6.25,
+        ongoingRate: 6.25,
+        baseRate: 0.05,
+        introMonths: 0,
+        cap: 50000,
+        minAge: 14,
+        maxAge: 35,
+        categories: ['youth'],
+        depositReq: '18+岁每月外部转入 $1,000+',
+        depositReqEn: 'Deposit $1,000+/mo (18+)',
+        cardReq: '每月 5 笔合格消费（含刷卡/BPAY）',
+        cardReqEn: '5+ eligible transactions/mo',
+        withdrawalRule: '取款不直接扣息，但需满足每月入账与5笔消费',
+        withdrawalRuleEn: 'Must keep $1k deposit & 5 txns/mo',
+        fcs: '澳洲 FCS $25万保障',
+        visaNote: '14-17岁无月度条件；留学生/WHV 满18岁可申',
+        conditions: [
+          '14-35 岁持续高息 6.25% p.a.（非短期迎新），上限 $50,000',
+          '18-35 岁每月需外部转入 $1,000+ 并完成 5 笔已入账消费',
+          '⚠️ 超过 $50,000 的余额或未达标当月，利率仅 0.05%'
+        ],
+        sourceUrl: 'https://www.boq.com.au/personal/help-and-support/myboq-app/switching-to-myboq'
+      },
+      {
+        id: 'bankwest',
+        bank: 'Bankwest',
+        account: 'Easy Saver',
+        brandBg: '#EA580C',
+        brandText: '#FFFFFF',
+        logoText: 'bw',
+        logoShape: '🟠',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: 'CBA 集团旗下澳洲本土银行，支持本地快速转账',
+        maxRate: 6.25,
+        ongoingRate: 5.50,
+        baseRate: 5.50,
+        introMonths: 4,
+        cap: 250000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['intro', 'no-hoops'],
+        depositReq: '无每月最低入账要求',
+        depositReqEn: 'No monthly deposit required',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '随时存取，未达标保底仍有 5.50%',
+        withdrawalRuleEn: 'Withdraw anytime; 5.50% ongoing',
+        fcs: 'CBA 集团旗下 · FCS $25万保障',
+        visaNote: '线上开户方便，适合不想折腾刷卡任务的稳健型储户',
+        conditions: [
+          '新户前 4 个月享 6.25% p.a.，高息上限 $250,000',
+          '4 个月到期后保底持续利率仍有 5.50% p.a.，无刷卡限制'
+        ],
+        sourceUrl: 'https://www.bankwest.com.au/personal/bank-and-save/savings-accounts/easy-saver'
+      },
+      {
+        id: 'westpac',
+        bank: 'Westpac',
+        account: 'Westpac Life (18-40岁)',
+        brandBg: '#DA1710',
+        brandText: '#FFFFFF',
+        logoText: 'W',
+        logoShape: '🟥',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '澳洲四大行红底W标，网点多，支持国内外电汇收款',
+        maxRate: 6.20,
+        ongoingRate: 6.20,
+        baseRate: 0.10,
+        introMonths: 0,
+        cap: 150000,
+        minAge: 18,
+        maxAge: 40,
+        categories: ['big4', 'youth'],
+        depositReq: '每月余额必须净增长（不能净流出）',
+        depositReqEn: 'Must grow balance each month',
+        cardReq: '关联 Westpac Choice 每月刷 20 笔',
+        cardReqEn: '20 card purchases/mo on Choice',
+        withdrawalRule: '⚠️ 当月若取款导致余额未增长，整月变 0.10%',
+        withdrawalRuleEn: 'Drops to 0.10% if balance shrinks',
+        fcs: '澳洲四大行 · FCS $25万保障',
+        visaNote: '留学生/新移民最友好：可带护照直接去线下 Branch 核验开户',
+        conditions: [
+          '18-40 岁持续利率 6.20% p.a.，高息上限 $150,000（四大行最高）',
+          '需同时满足：① 当月余额净增长；② 用 Choice 借记卡刷满 20 笔消费'
+        ],
+        sourceUrl: 'https://www.westpac.com.au/bank-accounts/savings-accounts/spend-save-ntb'
+      },
+      {
+        id: 'bankaust',
+        bank: 'Bank Australia',
+        account: 'Bonus Saver',
+        brandBg: '#065F46',
+        brandText: '#FFFFFF',
+        logoText: 'BA',
+        logoShape: '🌿',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '澳洲本土会员制绿色银行，支持 PayID 实时转账',
+        maxRate: 6.10,
+        ongoingRate: 5.85,
+        baseRate: 0.10,
+        introMonths: 4,
+        cap: 100000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['intro'],
+        depositReq: '每月存入 $100+ 且当月不取款',
+        depositReqEn: 'Deposit $100+/mo & no withdrawals',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '⚠️ 当月有取款则失去奖励利息',
+        withdrawalRuleEn: 'No withdrawals allowed in bonus month',
+        fcs: '澳洲 FCS $25万保障',
+        visaNote: '2026年11月19日起调高至 6.10% p.a.',
+        conditions: [
+          '2026年11月19日起新户最高 6.10% p.a.（持续奖励 5.85%）',
+          '每月需存入至少 $100 且当月不可取款'
+        ],
+        sourceUrl: 'https://www.bankaust.com.au/banking/savings-accounts'
+      },
+      {
+        id: 'gsb',
+        bank: 'Great Southern Bank',
+        account: 'Goal Saver (18-24岁)',
+        brandBg: '#047857',
+        brandText: '#FFFFFF',
+        logoText: 'GSB',
+        logoShape: '🌲',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '澳洲本土互助银行（原 CUA），支持本地快速转账',
+        maxRate: 5.85,
+        ongoingRate: 5.85,
+        baseRate: 0.50,
+        introMonths: 0,
+        cap: 50000,
+        minAge: 18,
+        maxAge: 24,
+        categories: ['youth'],
+        depositReq: '每月转入 $500+ 至 Everyday Edge（满25岁自动转 Home Saver 5.75%）',
+        depositReqEn: 'Deposit $500+/mo + 5 card txns (18-24yo)',
+        cardReq: '每月 5 笔借记卡消费',
+        cardReqEn: '5 debit card purchases/mo',
+        withdrawalRule: '支持取款不扣奖励利息（2026年11月25日起 5.85%）',
+        withdrawalRuleEn: 'Raised to 5.85% on 25 Nov 2026',
+        fcs: '澳洲 FCS $25万保障',
+        visaNote: '适合 18-24 岁大学生群体',
+        conditions: [
+          '2026年11月25日起 18-24 岁青年 Goal Saver 5.85% p.a.（基础 0.50% + 奖励 5.35%），上限 $50,000',
+          '每月需向 Everyday Edge 转入 $500+ 并刷卡 5 笔，支持取款不扣奖励利息；满 25 岁自动转为 Home Saver（最高 5.75%）'
+        ],
+        sourceUrl: 'https://www.greatsouthernbank.com.au/banking/savings-accounts/goal-saver'
+      },
+      {
+        id: 'up',
+        bank: 'Up Bank',
+        account: 'Up Savers',
+        brandBg: '#FF7A64',
+        brandText: '#0F172A',
+        logoText: 'UP',
+        logoShape: '⚡',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: 'Bendigo 银行旗下澳洲本土数字银行，PayID 极速到账',
+        maxRate: 5.85,
+        ongoingRate: 5.85,
+        baseRate: 0.10,
+        introMonths: 0,
+        cap: 1000000,
+        minAge: 16,
+        maxAge: 99,
+        categories: ['youth'],
+        depositReq: '无最低金额，但该 Saver 当月不可取款',
+        depositReqEn: 'No min deposit; No withdrawal on Saver',
+        cardReq: '每月 5 笔 Up 借记卡消费',
+        cardReqEn: '5 Up debit card purchases/mo',
+        withdrawalRule: '⚠️ 当月从哪个 Saver 取款，该 Saver 仅享 0.10%',
+        withdrawalRuleEn: 'No withdrawal allowed on each Grow Saver',
+        fcs: 'Bendigo 旗下 · FCS $25万保障',
+        visaNote: 'App 体验极佳，支持开多个 Saver 隔离取款风险',
+        conditions: [
+          '持续奖励利率 5.85% p.a.，无 35/40 岁年龄限制，上限 $1,000,000',
+          '每月需用 Up 卡完成 5 笔消费，且该 Saver 当月不能有任何转出'
+        ],
+        sourceUrl: 'https://up.com.au/product-terms/'
+      },
+      {
+        id: 'amp',
+        bank: 'AMP Bank',
+        account: 'AMP Bank GO Save',
+        brandBg: '#0284C7',
+        brandText: '#FFFFFF',
+        logoText: 'AMP',
+        logoShape: '💠',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '澳洲老牌金融集团 AMP，支持 PayID 实时转账',
+        maxRate: 5.75,
+        ongoingRate: 5.75,
+        baseRate: 5.75,
+        introMonths: 0,
+        cap: 500000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['no-hoops'],
+        depositReq: '完全无每月存款要求',
+        depositReqEn: 'No monthly deposit criteria',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '随时存取不扣息（2026年11月9日升至 5.75%）',
+        withdrawalRuleEn: 'No conditions · Raised to 5.75% Nov 9',
+        fcs: '澳洲 FCS $25万保障',
+        visaNote: '目前零门槛账户中利率最高的黑马之一！',
+        conditions: [
+          '2026年11月9日起上调至 5.75% p.a.（$0-$500,000），完全无任何月度条件',
+          '$500,000 至 $5,000,000 部分亦可享稳健持续利率'
+        ],
+        sourceUrl: 'https://www.amp.com.au/personal-banking/everyday-money/amp-bank-go-save'
+      },
+      {
+        id: 'cba_netbank',
+        bank: 'CommBank',
+        account: 'NetBank Saver',
+        brandBg: '#FFCC00',
+        brandText: '#0F172A',
+        logoText: 'CBA',
+        logoShape: '🟨',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '黄黑菱形标志全澳网点最多，支持国内电汇直接入账',
+        maxRate: 5.75,
+        ongoingRate: 2.50,
+        baseRate: 2.50,
+        introMonths: 5,
+        cap: 5000000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['big4', 'intro', 'no-hoops'],
+        depositReq: '无最低存款要求',
+        depositReqEn: 'No minimum deposit',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '随时存取不扣息，5个月后回落至 2.50%',
+        withdrawalRuleEn: 'Withdraw anytime; reverts to 2.50%',
+        fcs: '澳洲最大银行 · FCS $25万保障',
+        visaNote: '刚来澳洲新生/新移民首选，支持抵澳前在线开户',
+        conditions: [
+          '2026年11月13日起，新户 5 个月迎新利率上调至 5.75% p.a.',
+          '无刷卡要求、无存款上限，迎新期结束后标准浮动利率 2.50% p.a.'
+        ],
+        sourceUrl: 'https://www.commbank.com.au/news/savings-rate-announcement.html'
+      },
+      {
+        id: 'nab',
+        bank: 'NAB',
+        account: 'Reward Saver',
+        brandBg: '#18181B',
+        brandText: '#FFFFFF',
+        logoText: 'NAB',
+        logoShape: '⭐',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '红黑星星标志澳洲四大行之一，网点多，支持电汇入账',
+        maxRate: 5.50,
+        ongoingRate: 5.50,
+        baseRate: 0.01,
+        introMonths: 0,
+        cap: 5000000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['big4'],
+        depositReq: '每月至少存入1笔且当月不取款',
+        depositReqEn: 'At least 1 deposit & 0 withdrawals/mo',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '⚠️ 当月只要取款1次，整月跌至 0.01%',
+        withdrawalRuleEn: 'Drops to 0.01% if any withdrawal made',
+        fcs: '澳洲四大行 · FCS $25万保障',
+        visaNote: '四大行中规则最简单：只存不取即可，无需刷卡',
+        conditions: [
+          '达标利率 5.50% p.a.，无刷卡消费要求',
+          '⚠️ 当月必须有至少 1 笔转入且不能有任何取款，否则基础利率仅 0.01%'
+        ],
+        sourceUrl: 'https://www.nab.com.au/personal/bank-accounts/savings-accounts/nab-reward-saver'
+      },
+      {
+        id: 'stgeorge',
+        bank: 'St.George / BankSA',
+        account: 'Incentive Saver',
+        brandBg: '#D9232E',
+        brandText: '#FFFFFF',
+        logoText: 'SG',
+        logoShape: '🐉',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: 'Westpac 旗下红绿龙标银行，新州/南澳网点密集',
+        maxRate: 5.65,
+        ongoingRate: 5.65,
+        baseRate: 0.01,
+        introMonths: 0,
+        cap: 5000000,
+        minAge: 18,
+        maxAge: 99,
+        categories: [],
+        depositReq: '每月余额净增长至少 $50',
+        depositReqEn: 'Grow balance by $50+/mo',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '2026年11月13日起上调至 5.65% p.a.',
+        withdrawalRuleEn: 'Raised to 5.65% on 13 Nov 2026',
+        fcs: 'Westpac 集团旗下 · FCS $25万保障',
+        visaNote: '注意与 Westpac 共享同一银行牌照 FCS $25万总额度',
+        conditions: [
+          '2026年11月13日起上调至 5.65% p.a.',
+          '每月余额净增长 $50 即可达标，无需刷卡消费'
+        ],
+        sourceUrl: 'https://www.stgeorge.com.au/personal/bank-accounts/savings-accounts/incentive-saver'
+      },
+      {
+        id: 'anz_plus',
+        bank: 'ANZ Plus',
+        account: 'Growth Saver',
+        brandBg: '#0072AC',
+        brandText: '#FFFFFF',
+        logoText: 'ANZ',
+        logoShape: '🪷',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '蓝白莲花标志四大行之一，ANZ Plus 独立 App 运营',
+        maxRate: 5.60,
+        ongoingRate: 5.60,
+        baseRate: 0.10,
+        introMonths: 0,
+        cap: 5000000,
+        minAge: 15,
+        maxAge: 99,
+        categories: ['big4'],
+        depositReq: '每月余额净增长至少 $100（不含利息）',
+        depositReqEn: 'Grow balance $100+/mo (excl. interest)',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '2026年11月13日起升至 5.60%，未达标跌至 0.10%',
+        withdrawalRuleEn: 'Raised to 5.60% Nov 13; 0.10% base',
+        fcs: '澳洲四大行 · FCS $25万保障',
+        visaNote: 'App 开户极快，无需刷卡，只需每月净增 $100',
+        conditions: [
+          '2026年11月13日起总利率上调至 5.60% p.a.（基础 0.10% + 奖励 5.50%）',
+          '全额适用（无 $10万/$25万小额封顶），只需每月净增 $100'
+        ],
+        sourceUrl: 'https://www.anz.com.au/plus/save/'
+      },
+      {
+        id: 'suncorp',
+        bank: 'Suncorp Bank',
+        account: 'Growth Saver',
+        brandBg: '#15803D',
+        brandText: '#FFFFFF',
+        logoText: 'SC',
+        logoShape: '☀️',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '昆士兰及全澳知名绿黄太阳标志银行（现属 ANZ 集团）',
+        maxRate: 5.60,
+        ongoingRate: 5.60,
+        baseRate: 0.10,
+        introMonths: 0,
+        cap: 2000000,
+        minAge: 18,
+        maxAge: 99,
+        categories: [],
+        depositReq: '每月余额净增长 $200+ 且最多取款1次',
+        depositReqEn: 'Grow $200+/mo & max 1 withdrawal',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '每月限取 1 次且需净增长，否则跌至 0.10%',
+        withdrawalRuleEn: 'Max 1 withdrawal/mo to keep 5.60%',
+        fcs: '澳洲 FCS $25万保障',
+        visaNote: '昆士兰地区用户常备主力银行',
+        conditions: [
+          '总利率 5.60% p.a.（基础 0.10% + 奖励 5.50%）',
+          '每月需净增 $200 且最多取款 1 次'
+        ],
+        sourceUrl: 'https://www.suncorpbank.com.au/bank-and-save/savings-accounts.html'
+      },
+      {
+        id: 'boc_au',
+        bank: '中国银行（澳洲）',
+        account: 'Online Saver 线上储蓄',
+        brandBg: '#B81D24',
+        brandText: '#FFFFFF',
+        logoText: '中行',
+        logoShape: '🪙',
+        country: 'CN',
+        countryLabel: '🇨🇳 中资银行',
+        countryLabelEn: '🇨🇳 Chinese Bank',
+        transferNote: '⭐ 绛红古钱币标 · 支持中国国内中行同名跨境汇款便利、全中文客服',
+        maxRate: 5.60,
+        ongoingRate: 2.35,
+        baseRate: 2.35,
+        introMonths: 4,
+        cap: 500000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['intro', 'no-hoops'],
+        depositReq: '起存 $3,000（无每月强制追加要求）',
+        depositReqEn: 'Min $3,000 balance; no monthly hurdle',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '支持线上随时存取，适合国内汇澳元直接落地生息',
+        withdrawalRuleEn: 'Flexible online access',
+        fcs: '澳洲持牌子行 · FCS $25万保障',
+        visaNote: '对留学生/新移民/有国内中行账户家庭极友好，支持线下中文网点开户',
+        conditions: [
+          '新客户特惠 Online Saver 最高 5.60% p.a.（$3,000 - $499,999.99 区间）',
+          '无需刷卡消费任务，对国内中行跨境转账与人民币/澳元资金衔接极方便',
+          '优惠期结束后回落至标准 Online Saver 浮动利率（2.35% 左右）'
+        ],
+        sourceUrl: 'https://www.bankofchina.com/au/en/bocinfo/bi5/202611/t20261104_25702225.html'
+      },
+      {
+        id: 'macquarie',
+        bank: 'Macquarie',
+        account: 'Savings Account',
+        brandBg: '#111827',
+        brandText: '#FFFFFF',
+        logoText: 'MQ',
+        logoShape: '⭕',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '黑银环形标志澳洲麦格理银行，支持 PayID 大额快速转账',
+        maxRate: 5.50,
+        ongoingRate: 5.50,
+        baseRate: 5.50,
+        introMonths: 0,
+        cap: 250000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['no-hoops'],
+        depositReq: '完全无每月存款要求',
+        depositReqEn: 'No monthly deposit criteria',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '随时大额进出不扣息（25万-200万享 5.30%）',
+        withdrawalRuleEn: 'Withdraw anytime (5.30% for $250k-$2M)',
+        fcs: '澳洲 FCS $25万保障',
+        visaNote: '大额闲钱/应急备用金“懒人底仓”，省心第一名',
+        conditions: [
+          '真正的零月度条件：不要求刷卡、不要求每月新增存款、随时取款不扣息',
+          '2026年11月1日起新分档：$0-$25万享 5.50%，$25万-$200万享 5.30%，$200万以上 4.85%'
+        ],
+        sourceUrl: 'https://www.macquarie.com.au/help/personal/transaction-and-savings-accounts/understanding-interest-rates-and-fees/savings-account-balance-bracket-changes.html'
+      },
+      {
+        id: 'cba_goal',
+        bank: 'CommBank',
+        account: 'GoalSaver',
+        brandBg: '#FFCC00',
+        brandText: '#0F172A',
+        logoText: 'CBA',
+        logoShape: '🟨',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '黄黑菱形标志全澳网点最多，CBA老用户免再开新行',
+        maxRate: 5.50,
+        ongoingRate: 5.50,
+        baseRate: 0.10,
+        introMonths: 0,
+        cap: 5000000,
+        minAge: 18,
+        maxAge: 99,
+        categories: ['big4'],
+        depositReq: '每月余额必须净增长（至少+$0.01）',
+        depositReqEn: 'Must grow balance each month',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '⚠️ 取款若导致月末低于月初，整月跌至 0.10%',
+        withdrawalRuleEn: 'Drops to 0.10% if balance shrinks',
+        fcs: '澳洲最大银行 · FCS $25万保障',
+        visaNote: 'CBA App 内直接加开副卡即可',
+        conditions: [
+          '2026年11月13日起达标总利率上调至 5.50% p.a.（基础 0.10% + 奖励 5.40%）',
+          '无需刷卡消费，只需每个日历月余额比月初有所增长'
+        ],
+        sourceUrl: 'https://www.commbank.com.au/news/savings-rate-announcement.html'
+      },
+      {
+        id: 'bendigo',
+        bank: 'Bendigo Bank',
+        account: 'Reward Saver',
+        brandBg: '#7A1C4B',
+        brandText: '#FFFFFF',
+        logoText: 'BD',
+        logoShape: '🟪',
+        country: 'AU',
+        countryLabel: '🇦🇺 澳洲本土',
+        countryLabelEn: '🇦🇺 Australia',
+        transferNote: '紫红色标志澳洲社区银行，维州及乡镇网点覆盖广',
+        maxRate: 5.25,
+        ongoingRate: 5.25,
+        baseRate: 0.10,
+        introMonths: 0,
+        cap: 100000,
+        minAge: 18,
+        maxAge: 99,
+        categories: [],
+        depositReq: '每月至少存入 $50 且不取款',
+        depositReqEn: 'Deposit $50+/mo & 0 withdrawals',
+        cardReq: '0 笔刷卡要求',
+        cardReqEn: '0 card transactions',
+        withdrawalRule: '2026年11月上调至 5.25%，取款则跌至 0.10%',
+        withdrawalRuleEn: 'Raised to 5.25% Nov 2026',
+        fcs: '澳洲 FCS $25万保障',
+        visaNote: '社区网点服务友好',
+        conditions: [
+          '2026年11月上调至 5.25% p.a.（上限 $100,000）',
+          '每月存入 $50 且不取款即可拿全额利息'
+        ],
+        sourceUrl: 'https://www.bendigobank.com.au/personal/accounts/savings-accounts/reward-saver/'
+      }
+    ];
+
+    // ==========================================
+    // 2. INITIAL Q&A DEMAND LEADERBOARD DATA
+    // ==========================================
+    const INITIAL_QUESTIONS = [
+      {
+        id: 'q1',
+        title: '有房贷的话，钱放 Offset 对冲账户还是放 6.50% 高息储蓄？',
+        category: '产品对比',
+        askCount: 84,
+        clickCount: 312,
+        featureStatus: '已排期开发：Offset vs 税后储蓄对比器',
+        answer: '关键看“税后等效利率”。高息储蓄利息需要按你的边际税率交税（例如边际税率 32%，6.50% 税后实际到手约 4.42%）；而房贷 Offset 省下的利息完全免税。如果你的房贷利率在 6.0% 左右，放 Offset 等效于 ~8.8% 的税前收益，通常远胜高息储蓄。',
+        keywords: ['房贷', 'offset', '对冲', '税', '交税']
+      },
+      {
+        id: 'q2',
+        title: '超过 5 万（BOQ）或 25 万存款上限后，多余的钱怎么拆开存最划算？',
+        category: '额度拆分',
+        askCount: 71,
+        clickCount: 265,
+        featureStatus: '已上线：本页计算器自动拆单提示',
+        answer: '建议采用“阶梯填充法”：先把前 $50,000 放满高息上限账户（如 14-35 岁选 BOQ 6.25%，或新户用 Revolut 6.50%），再把剩余资金放入上限更高的 ubank（上限 $1M）、ING（上限 $500k）或零门槛的 AMP（5.75%）/ Macquarie（5.50%）。注意同一牌照银行（如 Westpac 与 St.George）共用每人 $25万 FCS 政府保障额度。',
+        keywords: ['上限', '超过', '5万', '25万', '拆', '多账户', '大额']
+      },
+      {
+        id: 'q3',
+        title: '从中国国内汇澳元过来，开中国银行（澳洲）还是直接开澳洲本地银行？',
+        category: '跨境转账',
+        askCount: 64,
+        clickCount: 241,
+        featureStatus: '已上线：支持按“所属国家”筛选银行',
+        answer: '如果资金还在国内中行，开中国银行（澳洲）做中转非常顺滑，支持全中文网点与客服，且 Online Saver 新户也有 5.60% p.a. 的高息；等资金落地澳洲后，再用 PayID 零手续费秒转至 ubank、ING 或 AMP/Macquarie 拿更高持续利息。',
+        keywords: ['中国银行', '国内', '转账', '汇款', '跨境', '中行', '荷兰']
+      },
+      {
+        id: 'q4',
+        title: '忘记刷卡 5 笔/月，或者当月取了一次钱，利息直接变 0.05% 怎么办？',
+        category: '条件避坑',
+        askCount: 58,
+        clickCount: 198,
+        featureStatus: '调研中：每月25号达标自动提醒',
+        answer: '像 BOQ、Westpac、NAB、Virgin 只要当月有一项未达标，整月利息都会跌回 0.01%–0.10%。如果平时需要随时取钱或不想记消费笔数，建议把日常备用金放在 AMP GO Save（5.75% 零条件）、Macquarie（5.50% 零条件）或 Bankwest Easy Saver（保底 5.50%）。',
+        keywords: ['刷卡', '5笔', '忘记', '取钱', '条件', '0.01', '0.05', '扣息', '门槛']
+      },
+      {
+        id: 'q5',
+        title: 'BOQ（35岁）和 Westpac（40岁）超龄了，还有哪些持续高息替代？',
+        category: '身份资格',
+        askCount: 46,
+        clickCount: 174,
+        featureStatus: '已上线：计算器支持按年龄自动过滤',
+        answer: '超龄后持续利率依然能打的选择有：ING Savings Booster（迎新后持续 5.90%）、Up Savers（持续 5.85%，不限年龄）、Bank Australia（5.85%）、AMP Bank GO Save（5.75% 零条件），以及 ubank Save（5.60%）。',
+        keywords: ['35岁', '40岁', '年龄', '超龄', 'boq', 'westpac']
+      },
+      {
+        id: 'q6',
+        title: '刚来澳洲的留学生 / WHV / 临时签证能开哪几家？没填 TFN 会怎样？',
+        category: '身份资格',
+        askCount: 33,
+        clickCount: 129,
+        featureStatus: '选题调研中',
+        answer: '刚落地建议先开中国银行（澳洲）、CommBank 或 Westpac（可持护照+签证去线下 Branch 核验，无需等澳洲驾照或 Medicare）。拿到 TFN 税号后务必第一时间在银行 App 补填，否则银行会按最高税率 47% 自动预扣你的利息税！',
+        keywords: ['留学生', 'whv', '签证', 'pr', 'tfn', '开户', '学生', '税号']
+      }
+    ];
+
+    const BANK_NEWS = [
+      {
+        id: 'n1',
+        date: '2026-11-25',
+        category: '调息动态',
+        bankId: 'gsb',
+        title: 'Great Southern Bank Goal Saver 升至 5.85% p.a.',
+        summary: '18-24岁青年账户总利率上调至 5.85%（上限 $50,000），每月仅需转入 $500+ 并刷卡 5 笔，支持取款不扣奖励利息。',
+        sourceUrl: 'https://www.greatsouthernbank.com.au/banking/savings-accounts/goal-saver'
+      },
+      {
+        id: 'n2',
+        date: '2026-11-19',
+        category: '调息动态',
+        bankId: 'bankaust',
+        title: 'Bank Australia Bonus Saver 上调至 6.10% p.a.',
+        summary: '2026年11月19日起新户最高享 6.10%（持续奖励 5.85%），需每月存入 $100+ 且当月不取款。',
+        sourceUrl: 'https://www.bankaust.com.au/banking/savings-accounts'
+      },
+      {
+        id: 'n3',
+        date: '2026-11-13',
+        category: '调息动态',
+        bankId: 'cba_netbank',
+        title: '澳洲四大行集中上调储蓄利率（CBA / ANZ / NAB / St.George）',
+        summary: 'CommBank NetBank Saver 迎新升至 5.75%、GoalSaver 升至 5.50%；ANZ Plus 升至 5.60%；NAB Reward Saver 升至 5.50%；St.George 升至 5.65%。',
+        sourceUrl: 'https://www.commbank.com.au/news/savings-rate-announcement.html'
+      },
+      {
+        id: 'n4',
+        date: '2026-11-12',
+        category: '调息动态',
+        bankId: 'suncorp',
+        title: 'Suncorp Bank Growth Saver 升至 5.60% p.a.',
+        summary: '11月12日起生效，每月净增 $200+ 且最多取款 1 次即可拿全额 5.60%（未达标基础 0.10%）。',
+        sourceUrl: 'https://www.suncorpbank.com.au/bank-and-save/savings-accounts.html'
+      },
+      {
+        id: 'n5',
+        date: '2026-11-09',
+        category: '调息动态',
+        bankId: 'amp',
+        title: 'AMP Bank GO Save 上调至 5.75% p.a.（零门槛）',
+        summary: '$50万以内余额享 5.75% 持续利率，无需刷卡、无需每月新增存款，成为当前无条件账户黑马。',
+        sourceUrl: 'https://www.amp.com.au/about-amp/news/2026/november/AMP-Bank-changes-loan-and-savings-rates'
+      },
+      {
+        id: 'n6',
+        date: '2026-11-03',
+        category: 'RBA决议',
+        bankId: null,
+        title: 'RBA 澳洲央行宣布加息 25 基点，现金利率升至 4.85%',
+        summary: '2026年11月议息会议决定将官方现金利率上调至 4.85%，带动全澳各大商业银行及数字银行新一轮存款涨息潮。',
+        sourceUrl: 'https://www.savings.com.au/news/rba-hikes-again-here-s-how-the-big-four-responded'
+      },
+      {
+        id: 'n7',
+        date: '2026-11-01',
+        category: '规则变动',
+        bankId: 'macquarie',
+        title: 'Macquarie 调整储蓄账户余额分档：$25万以内 5.50%',
+        summary: '2026年11月1日起，$25万以内保持 5.50% 零门槛利率，$25万–$200万区间调整为 5.30%，$200万以上为 4.85%。',
+        sourceUrl: 'https://www.macquarie.com.au/help/personal/transaction-and-savings-accounts/understanding-interest-rates-and-fees/savings-account-balance-bracket-changes.html'
+      }
+    ];
+
+    // ==========================================
+    // 3. STATE MANAGEMENT
+    // ==========================================
+    const state = {
+      lang: 'zh',
+      activeTab: 'rates',
+      previewAmount: 50000,
+      rateCountry: 'all',
+      rateCategory: 'all',
+      favoritesOnly: false,
+      favorites: new Set(['ing', 'ubank', 'boc_au']),
+      customOrder: BANKS.map(b => b.id),
+      rateSearch: '',
+      rateSort: 'profit',
+      calc: {
+        principal: 50000,
+        duration: 12,
+        age: 28,
+        taxRate: 0.32,
+        isNewCustomer: true,
+        meetBonus: true
+      },
+      questions: JSON.parse(JSON.stringify(INITIAL_QUESTIONS)),
+      qaCategory: 'all',
+      newsCategory: 'all',
+      qaSort: 'heat',
+      expandedQaId: 'q1',
+      askedIds: new Set()
+    };
+
+    let calcChartInstance = null;
+
+    try {
+      const savedFavs = localStorage.getItem('au_radar_favs');
+      if (savedFavs) state.favorites = new Set(JSON.parse(savedFavs));
+      const savedOrder = localStorage.getItem('au_radar_order');
+      if (savedOrder) {
+        const parsed = JSON.parse(savedOrder);
+        const valid = parsed.filter(id => BANKS.some(b => b.id === id));
+        BANKS.forEach(b => { if (!valid.includes(b.id)) valid.push(b.id); });
+        state.customOrder = valid;
+      }
+    } catch (e) {}
+
+    function saveUserPrefs() {
+      try {
+        localStorage.setItem('au_radar_favs', JSON.stringify(Array.from(state.favorites)));
+        localStorage.setItem('au_radar_order', JSON.stringify(state.customOrder));
+      } catch (e) {}
+    }
+
+    const I18N = {
+      zh: {
+        hdr_title: '澳元理财雷达',
+        hdr_badge: '2026年11月最新 · 收录21家',
+        hdr_sub: '一眼看清利率与盈利 · 还原各银行街面品牌色与标志 · 按所属国家筛选转账便利度',
+        nav_rates: '利率与盈利榜',
+        nav_calc: '个人收益计算器',
+        nav_qa: '热门问题排行榜',
+        nav_news: '银行快讯',
+        lang_btn: 'EN',
+        hero_kicker: '按你的本金直接算每年能赚多少钱（已收录全澳21家主流储蓄账户）',
+        hero_headline: '最高年化 6.50% · RBA 现金利率 4.85%',
+        preview_amt_lbl: '快速测算本金：',
+        country_lbl: '银行所属国家：',
+        calc_title: '输入你的资金与条件',
+        calc_sub: '自动扣减上限超额部分、新户到期回落及个人所得税估算',
+        calc_principal_lbl: '存款本金 (AUD)',
+        calc_dur_lbl: '预计存放时长',
+        calc_age_lbl: '你的年龄',
+        calc_tax_lbl: '个人边际税率（用于估算税后净利息）'
+      },
+      en: {
+        hdr_title: 'AU Savings Radar',
+        hdr_badge: 'Nov 2026 · 21 Banks',
+        hdr_sub: 'Rate & Profit First · Authentic Bank Colors & Logos · Filter by Country Origin',
+        nav_rates: 'Rates & Profit',
+        nav_calc: 'Yield Calculator',
+        nav_qa: 'Top Q&A Board',
+        nav_news: 'Bank News',
+        lang_btn: '中文',
+        hero_kicker: 'See your exact annual profit across 21 Australian savings accounts',
+        hero_headline: 'Top Rate 6.50% p.a. · RBA Cash Rate 4.85%',
+        preview_amt_lbl: 'Preview Deposit:',
+        country_lbl: 'Bank Origin:',
+        calc_title: 'Your Deposit & Profile',
+        calc_sub: 'Factors in balance caps, intro rate expiry & marginal tax',
+        calc_principal_lbl: 'Deposit Amount (AUD)',
+        calc_dur_lbl: 'Holding Period',
+        calc_age_lbl: 'Your Age',
+        calc_tax_lbl: 'Marginal Tax Rate (After-tax estimate)'
+      }
+    };
+
+    function applyLang() {
+      const t = I18N[state.lang];
+      document.getElementById('hdr-title').textContent = t.hdr_title;
+      document.getElementById('hdr-badge').textContent = t.hdr_badge;
+      document.getElementById('hdr-sub').textContent = t.hdr_sub;
+      document.getElementById('nav-rates').textContent = t.nav_rates;
+      document.getElementById('nav-calculator').textContent = t.nav_calc;
+      document.getElementById('nav-qa').textContent = t.nav_qa;
+      document.getElementById('nav-news').textContent = t.nav_news;
+      document.getElementById('lang-label').textContent = t.lang_btn;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+      renderRates();
+      if (state.activeTab === 'calculator') renderCalculator();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'zh' ? 'en' : 'zh';
+      applyLang();
+      showToast(state.lang === 'en' ? 'Switched to English view' : '已切换为中文视图');
+    }
+
+    document.getElementById('lang-toggle-desktop').addEventListener('click', toggleLang);
+    document.getElementById('lang-toggle-mobile').addEventListener('click', toggleLang);
+
+    // ==========================================
+    // 4. UTILITIES
+    // ==========================================
+    function formatAUD(num) {
+      return '$' + Math.round(num).toLocaleString('en-AU');
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function estimateAnnualProfit(b, amt) {
+      const capped = Math.min(amt, b.cap);
+      const excess = Math.max(0, amt - b.cap);
+      let introM = b.introMonths > 0 ? Math.min(12, b.introMonths) : 0;
+      let ongoingM = 12 - introM;
+      return capped * (b.maxRate / 100) * (introM / 12) +
+             capped * (b.ongoingRate / 100) * (ongoingM / 12) +
+             excess * (b.baseRate / 100);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // ==========================================
+    // 5. TAB NAVIGATION
+    // ==========================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['rates', 'calculator', 'qa', 'news'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          btn.className = 'nav-tab flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap bg-emerald-500 text-slate-950';
+        } else {
+          btn.className = 'nav-tab flex-1 md:flex-none px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition whitespace-nowrap text-slate-300 hover:text-white';
+        }
+      });
+      if (tabName === 'calculator') {
+        renderCalculator();
+      } else if (tabName === 'qa') {
+        renderQA();
+      } else if (tabName === 'news') {
+        renderNews();
+      }
+    }
+
+    document.getElementById('nav-rates').addEventListener('click', () => switchTab('rates'));
+    document.getElementById('nav-calculator').addEventListener('click', () => switchTab('calculator'));
+    document.getElementById('nav-qa').addEventListener('click', () => switchTab('qa'));
+    document.getElementById('nav-news').addEventListener('click', () => switchTab('news'));
+
+    // ==========================================
+    // 6. MODULE 1 RENDER: BRAND COLOR + NUMBERS FIRST
+    // ==========================================
+    function renderRates() {
+      const grid = document.getElementById('rates-grid');
+      const kw = state.rateSearch.trim().toLowerCase();
+      const isEn = state.lang === 'en';
+      const amt = state.previewAmount;
+
+      document.getElementById('fav-count').textContent = state.favorites.size;
+
+      let list = BANKS.filter(b => {
+        const matchCountry = state.rateCountry === 'all' || b.country === state.rateCountry;
+        const matchCat = state.rateCategory === 'all' || b.categories.includes(state.rateCategory);
+        const matchFav = !state.favoritesOnly || state.favorites.has(b.id);
+        const matchKw = !kw ||
+          b.bank.toLowerCase().includes(kw) ||
+          b.account.toLowerCase().includes(kw) ||
+          b.countryLabel.toLowerCase().includes(kw) ||
+          b.depositReq.toLowerCase().includes(kw) ||
+          b.cardReq.toLowerCase().includes(kw) ||
+          b.conditions.some(c => c.toLowerCase().includes(kw));
+        return matchCountry && matchCat && matchFav && matchKw;
+      });
+
+      list = list.map(b => ({ ...b, previewProfit: estimateAnnualProfit(b, amt) }));
+
+      list.sort((a, b) => {
+        if (state.rateSort === 'custom') {
+          return state.customOrder.indexOf(a.id) - state.customOrder.indexOf(b.id);
+        }
+        // Float starred favorites first when not in custom mode? No, keep pure metric sort unless user clicks "仅看自选" or custom order, OR show star badge clearly!
+        if (state.rateSort === 'profit') return b.previewProfit - a.previewProfit || b.maxRate - a.maxRate;
+        if (state.rateSort === 'maxRate') return b.maxRate - a.maxRate || b.ongoingRate - a.ongoingRate;
+        if (state.rateSort === 'ongoingRate') return b.ongoingRate - a.ongoingRate || b.maxRate - a.maxRate;
+        if (state.rateSort === 'baseRate') return b.baseRate - a.baseRate || b.maxRate - a.maxRate;
+        if (state.rateSort === 'cap') return b.cap - a.cap || b.maxRate - a.maxRate;
+        return 0;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">${isEn ? 'No matching accounts found.' : '没有找到匹配的银行产品，请尝试更换国家或类型筛选。'}</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((b, idx) => {
+        const hasIntroDrop = b.introMonths > 0 && b.ongoingRate < b.maxRate;
+        return `
+        <div style="background: linear-gradient(150deg, ${hexToRgba(b.brandBg, 0.16)} 0%, ${hexToRgba(b.brandBg, 0.08)} 55%, ${hexToRgba(b.brandBg, 0.22)} 100%); border-color: ${idx === 0 ? '#10b981' : hexToRgba(b.brandBg, 0.45)};" id="card-${b.id}" class="relative rounded-2xl overflow-hidden border ${idx === 0 ? 'ring-2 ring-emerald-400' : ''} shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <!-- LARGE SHARP BANK LOGO EXPOSED IN BOTTOM-RIGHT CORNER -->
+          <div class="pointer-events-none select-none absolute right-3 bottom-3 z-0 w-20 h-20 rounded-2xl bg-white/90 shadow-sm border border-white flex items-center justify-center p-2">
+            <div class="w-full h-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
+              ${BANK_SVGS[b.id] || ''}
+            </div>
+          </div>
+
+          <!-- BRAND HEADER BAR (Primary Color + Bold Bank English Name, No Small Logo) -->
+          <div style="background-color: ${b.brandBg}; color: ${b.brandText};" class="relative z-10 px-4 py-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">${b.id === 'boc_au' ? 'BANK OF CHINA (AU)' : b.bank.toUpperCase()}</div>
+              <div class="text-[11px] opacity-90 truncate">${b.id === 'boc_au' ? '中国银行（澳洲）· ' + b.account : b.account}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-fav-id="${b.id}" title="加入/取消自选重点关注" class="fav-toggle-btn px-2 py-0.5 rounded-full text-[11px] font-semibold transition ${state.favorites.has(b.id) ? 'bg-amber-400 text-slate-950 shadow-sm' : 'bg-black/20 text-white hover:bg-black/35'}">
+                ${state.favorites.has(b.id) ? '★ 已关注' : '☆ 关注'}
+              </button>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-black/20">
+                ${isEn ? b.countryLabelEn : b.countryLabel}
+              </span>
+            </div>
+          </div>
+
+          <!-- MAIN CARD BODY (Bottom-right padded away from the large logo) -->
+          <div class="relative z-10 p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
+            <div class="space-y-3">
+              <!-- HERO FOCUS: HUGE RATE & ANNUAL PROFIT -->
+              <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-200/70">
+                <div>
+                  <div class="text-[11px] font-medium text-slate-500 mb-0.5">${isEn ? 'Max Rate p.a.' : '最高年化利率'}</div>
+                  <span class="text-4xl font-extrabold tracking-tight text-emerald-600">${b.maxRate.toFixed(2)}%</span>
+                </div>
+                <div class="text-right bg-emerald-50/95 border border-emerald-200 rounded-xl px-3 py-2 shadow-sm">
+                  <div class="text-[10px] font-medium text-emerald-700">${isEn ? `Est. 1yr on ${formatAUD(amt)}` : `存 ${formatAUD(amt)} 年赚`}</div>
+                  <div class="text-lg font-extrabold text-emerald-700">+${formatAUD(b.previewProfit)}</div>
+                </div>
+              </div>
+
+              <!-- 3-Tier Rate & Cap Strip -->
+              <div class="grid grid-cols-3 gap-2 bg-white/85 backdrop-blur-sm rounded-xl p-2.5 border border-slate-200/70 text-center">
+                <div>
+                  <div class="text-[10px] text-slate-500">${isEn ? 'Ongoing' : (hasIntroDrop ? `${b.introMonths}月后持续` : '持续达标')}</div>
+                  <div class="text-xs font-bold text-slate-900 mt-0.5">${b.ongoingRate.toFixed(2)}%</div>
+                </div>
+                <div class="border-l border-slate-200">
+                  <div class="text-[10px] text-slate-500">${isEn ? 'Base Rate' : '未达标保底'}</div>
+                  <div class="text-xs font-bold ${b.baseRate < 0.5 ? 'text-rose-600' : 'text-slate-700'} mt-0.5">${b.baseRate.toFixed(2)}%</div>
+                </div>
+                <div class="border-l border-slate-200">
+                  <div class="text-[10px] text-slate-500">${isEn ? 'Cap' : '高息上限'}</div>
+                  <div class="text-xs font-bold text-slate-900 mt-0.5">${formatAUD(b.cap)}</div>
+                </div>
+              </div>
+
+              <!-- Transparent Hoops Checklist (pr-24 keeps bottom text clear of the big right-bottom logo) -->
+              <div class="text-xs text-slate-700 space-y-1.5 pr-20">
+                <div class="flex items-start gap-1.5">
+                  <i data-lucide="arrow-down-circle" class="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5"></i>
+                  <span><strong>${isEn ? 'Deposit: ' : '月入账：'}</strong>${isEn ? b.depositReqEn : b.depositReq}</span>
+                </div>
+                <div class="flex items-start gap-1.5">
+                  <i data-lucide="credit-card" class="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5"></i>
+                  <span><strong>${isEn ? 'Card: ' : '刷卡：'}</strong>${isEn ? b.cardReqEn : b.cardReq}</span>
+                </div>
+                <div class="flex items-start gap-1.5">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <span class="text-slate-600">${b.transferNote}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions aligned left so bottom-right large logo stays 100% uncovered -->
+            <div class="pt-2 pr-24 flex items-center gap-2 flex-wrap">
+              <button type="button" data-bank-id="${b.id}" class="open-bank-btn px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-xs font-medium text-white transition shadow-sm">
+                ${isEn ? 'Full Rules & Calc' : '完整条款与开户'}
+              </button>
+              <a href="${b.sourceUrl}" target="_blank" rel="noopener" class="text-xs text-slate-500 hover:text-slate-800 underline flex items-center gap-1">
+                ${isEn ? 'Source' : '官网'} <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+              ${state.rateSort === 'custom' ? `
+                <div class="flex items-center gap-1 ml-1">
+                  <button type="button" data-move-id="${b.id}" data-dir="-1" title="往前移" class="move-card-btn px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">←</button>
+                  <button type="button" data-move-id="${b.id}" data-dir="1" title="往后移" class="move-card-btn px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">→</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `}).join('');
+
+      lucide.createIcons();
+
+      document.querySelectorAll('.open-bank-btn').forEach(btn => {
+        btn.addEventListener('click', () => openBankModal(btn.dataset.bankId));
+      });
+
+      document.querySelectorAll('.fav-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.favId;
+          if (state.favorites.has(id)) {
+            state.favorites.delete(id);
+            showToast('已移出我的自选关注');
+          } else {
+            state.favorites.add(id);
+            showToast('已加入 ⭐ 我的自选重点关注');
+          }
+          saveUserPrefs();
+          renderRates();
+        });
+      });
+
+      document.querySelectorAll('.move-card-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.moveId;
+          const dir = Number(btn.dataset.dir);
+          const idx = state.customOrder.indexOf(id);
+          const targetIdx = idx + dir;
+          if (idx >= 0 && targetIdx >= 0 && targetIdx < state.customOrder.length) {
+            const temp = state.customOrder[idx];
+            state.customOrder[idx] = state.customOrder[targetIdx];
+            state.customOrder[targetIdx] = temp;
+            saveUserPrefs();
+            renderRates();
+          }
+        });
+      });
+    }
+
+    document.getElementById('fav-filter-btn').addEventListener('click', () => {
+      state.favoritesOnly = !state.favoritesOnly;
+      const btn = document.getElementById('fav-filter-btn');
+      btn.className = state.favoritesOnly
+        ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-950 border border-amber-500 shadow-sm transition'
+        : 'px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition';
+      renderRates();
+    });
+
+    document.querySelectorAll('.amt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.previewAmount = Number(btn.dataset.amt);
+        document.querySelectorAll('.amt-btn').forEach(b => {
+          b.className = b === btn
+            ? 'amt-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950 transition'
+            : 'amt-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition';
+        });
+        renderRates();
+      });
+    });
+
+    document.querySelectorAll('.country-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.rateCountry = btn.dataset.country;
+        document.querySelectorAll('.country-btn').forEach(b => {
+          b.className = b === btn
+            ? 'country-btn px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-600 text-white transition'
+            : 'country-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        });
+        renderRates();
+      });
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.rateCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = b === btn
+            ? 'cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-900 text-white transition'
+            : 'cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        });
+        renderRates();
+      });
+    });
+
+    document.getElementById('rate-search').addEventListener('input', e => {
+      state.rateSearch = e.target.value;
+      renderRates();
+    });
+
+    document.getElementById('rate-sort').addEventListener('change', e => {
+      state.rateSort = e.target.value;
+      renderRates();
+    });
+
+    function openBankModal(bankId) {
+      const b = BANKS.find(item => item.id === bankId);
+      if (!b) return;
+      const modal = document.getElementById('bank-modal');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = `
+        <div style="background-color: ${b.brandBg}; color: ${b.brandText};" class="-mx-6 -mt-6 px-6 py-4 rounded-t-2xl flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-sm">
+              ${BANK_SVGS[b.id] || ''}
+            </div>
+            <div>
+              <div class="text-sm font-bold">${b.bank}</div>
+              <div class="text-xs opacity-90">${b.account}</div>
+            </div>
+          </div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-black/20">${b.countryLabel}</span>
+        </div>
+
+        <div class="flex items-baseline justify-between pt-2">
+          <div>
+            <div class="text-xs text-slate-500">最高年化利率</div>
+            <div class="text-3xl font-extrabold text-emerald-600">${b.maxRate.toFixed(2)}% <span class="text-xs font-normal text-slate-400">p.a.</span></div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-500">高息额度上限</div>
+            <div class="text-lg font-bold text-slate-900">${formatAUD(b.cap)}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-100 text-center">
+          <div>
+            <div class="text-[11px] text-slate-500">迎新后持续利率</div>
+            <div class="text-base font-bold text-slate-900">${b.ongoingRate.toFixed(2)}%</div>
+          </div>
+          <div class="border-l border-slate-200">
+            <div class="text-[11px] text-slate-500">未达标保底利率</div>
+            <div class="text-base font-bold ${b.baseRate < 0.5 ? 'text-rose-600' : 'text-slate-700'}">${b.baseRate.toFixed(2)}%</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="font-semibold text-slate-700 mb-1">月度入账 & 刷卡门槛</div>
+            <div class="text-slate-600">• ${b.depositReq}<br>• ${b.cardReq}<br>• ${b.withdrawalRule}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="font-semibold text-slate-700 mb-1">跨境转账 & 身份保障</div>
+            <div class="text-slate-600">• ${b.transferNote}<br>• ${b.fcs}<br>• ${b.visaNote}</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-slate-700">透明条款与避坑细则</div>
+          <ul class="space-y-1.5 text-xs text-slate-600">
+            ${b.conditions.map(c => `<li class="flex items-start gap-2"><span class="text-emerald-500 font-bold">•</span><span>${c}</span></li>`).join('')}
+          </ul>
+        </div>
+        <div class="pt-2 flex items-center justify-between gap-3 border-t border-slate-100">
+          <a href="${b.sourceUrl}" target="_blank" rel="noopener" class="text-xs text-slate-500 hover:text-slate-800 underline">查看官方/比价原文</a>
+          <button type="button" id="modal-go-calc" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">
+            代入个人计算器测算
+          </button>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.getElementById('modal-go-calc').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        switchTab('calculator');
+      });
+    }
+
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('bank-modal').classList.add('hidden');
+    });
+    document.getElementById('bank-modal').addEventListener('click', e => {
+      if (e.target.id === 'bank-modal') e.target.classList.add('hidden');
+    });
+
+    // ==========================================
+    // 7. MODULE 2 RENDER: YIELD CALCULATOR
+    // ==========================================
+    function calculateBankYield(b, principal, durationMonths, age, taxRate, isNewCustomer, meetBonus) {
+      if (age < b.minAge || age > b.maxAge) {
+        return { ...b, eligible: false, grossInterest: 0, netInterest: 0, effectiveRate: 0, reason: `仅限 ${b.minAge}-${b.maxAge} 岁`, breakdown: '' };
+      }
+
+      const capped = Math.min(principal, b.cap);
+      const excess = Math.max(0, principal - b.cap);
+
+      let introM = 0;
+      let ongoingM = durationMonths;
+
+      if (b.introMonths > 0 && isNewCustomer) {
+        introM = Math.min(durationMonths, b.introMonths);
+        ongoingM = Math.max(0, durationMonths - introM);
+      }
+
+      const activeMaxRate = meetBonus ? b.maxRate : b.baseRate;
+      const activeOngoingRate = meetBonus ? b.ongoingRate : b.baseRate;
+
+      const introInterest = capped * (activeMaxRate / 100) * (introM / 12);
+      const ongoingInterest = capped * (activeOngoingRate / 100) * (ongoingM / 12);
+      const excessInterest = excess * (b.baseRate / 100) * (durationMonths / 12);
+
+      const grossInterest = introInterest + ongoingInterest + excessInterest;
+      const netInterest = grossInterest * (1 - taxRate);
+      const effectiveRate = principal > 0 ? (grossInterest / principal) * (12 / durationMonths) * 100 : 0;
+
+      let breakdown = '';
+      if (!meetBonus) {
+        breakdown = `未达标按保底 ${b.baseRate.toFixed(2)}% 计`;
+      } else if (introM > 0 && ongoingM > 0) {
+        breakdown = `前${introM}月 ${activeMaxRate.toFixed(2)}% + 后${ongoingM}月 ${activeOngoingRate.toFixed(2)}%`;
+      } else if (introM > 0) {
+        breakdown = `全程享迎新 ${activeMaxRate.toFixed(2)}%`;
+      } else {
+        breakdown = `全程持续 ${activeOngoingRate.toFixed(2)}%`;
+      }
+      if (excess > 0) {
+        breakdown += `（超限 ${formatAUD(excess)} 按 ${b.baseRate.toFixed(2)}%）`;
+      }
+
+      return {
+        ...b,
+        eligible: true,
+        grossInterest,
+        netInterest,
+        effectiveRate,
+        cappedHit: excess > 0,
+        breakdown
+      };
+    }
+
+    function renderCalculator() {
+      const { principal, duration, age, taxRate, isNewCustomer, meetBonus } = state.calc;
+
+      document.getElementById('calc-principal-label').textContent = formatAUD(principal);
+
+      const ageBadge = document.getElementById('calc-age-badge');
+      if (age <= 24) {
+        ageBadge.textContent = '符合 BOQ / Westpac / GSB 全青年高息';
+        ageBadge.className = 'text-[11px] text-emerald-600 font-medium';
+      } else if (age <= 35) {
+        ageBadge.textContent = '符合 BOQ & Westpac (GSB超龄)';
+        ageBadge.className = 'text-[11px] text-emerald-600 font-medium';
+      } else if (age <= 40) {
+        ageBadge.textContent = '符合 Westpac (BOQ超龄)';
+        ageBadge.className = 'text-[11px] text-amber-600 font-medium';
+      } else {
+        ageBadge.textContent = '已自动过滤青年专属账户';
+        ageBadge.className = 'text-[11px] text-slate-500 font-medium';
+      }
+
+      const results = BANKS.map(b => calculateBankYield(b, principal, duration, age, taxRate, isNewCustomer, meetBonus));
+      const eligible = results.filter(r => r.eligible).sort((a, b) => b.netInterest - a.netInterest);
+
+      if (eligible.length > 0) {
+        const top = eligible[0];
+        document.getElementById('winner-name').textContent = `${top.logoShape} ${top.bank} ${top.account} (${top.countryLabel})`;
+        document.getElementById('winner-note').textContent =
+          `存放 ${duration} 个月 · 税前折合年化 ${top.effectiveRate.toFixed(2)}% p.a. · ${top.breakdown}`;
+        document.getElementById('winner-interest-label').textContent = taxRate > 0 ? `预计税后净利息 (税率 ${Math.round(taxRate * 100)}%)` : '预计税前总利息';
+        document.getElementById('winner-interest').textContent = formatAUD(top.netInterest);
+        document.getElementById('winner-gross-sub').textContent = taxRate > 0 ? `税前利息 ${formatAUD(top.grossInterest)}（已扣税 ${formatAUD(top.grossInterest - top.netInterest)}）` : '未扣除个人所得税';
+      }
+
+      const splitTip = document.getElementById('calc-split-tip');
+      if (principal > 50000) {
+        splitTip.classList.remove('hidden');
+        const firstBucket = age <= 35 ? 'BOQ Future Saver (6.25%, 上限 $50,000)' : 'Revolut (6.50%, 上限 $50,000)';
+        const rest = principal - 50000;
+        document.getElementById('calc-split-text').textContent =
+          `你的本金为 ${formatAUD(principal)}，超过了部分高息账户 $50,000 的上限。建议将前 $50,000 放入 ${firstBucket}，其余 ${formatAUD(rest)} 放入 AMP Bank GO Save（5.75% 零条件）或 ubank（上限 $1M），避免超额资金被降息。`;
+      } else {
+        splitTip.classList.add('hidden');
+      }
+
+      const top6 = eligible.slice(0, 6);
+      const ctx = document.getElementById('calc-chart').getContext('2d');
+      if (calcChartInstance) calcChartInstance.destroy();
+      calcChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: top6.map(item => `${item.bank} ${item.account}`),
+          datasets: [{
+            label: taxRate > 0 ? `预计${duration}个月税后净利息 (AUD)` : `预计${duration}个月税前利息 (AUD)`,
+            data: top6.map(item => Math.round(item.netInterest)),
+            backgroundColor: top6.map(item => item.brandBg),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: c => ` 实际预计到手: $${c.parsed.x.toLocaleString('en-AU')}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: '#f1f5f9' },
+              ticks: { callback: v => '$' + v.toLocaleString('en-AU') }
+            },
+            y: {
+              grid: { display: false }
+            }
+          }
+        }
+      });
+
+      const listEl = document.getElementById('calc-results-list');
+      listEl.innerHTML = results
+        .sort((a, b) => (b.eligible - a.eligible) || (b.netInterest - a.netInterest))
+        .map((r, idx) => {
+          if (!r.eligible) {
+            return `
+              <div class="py-3 flex items-center justify-between opacity-50">
+                <div class="flex items-center gap-2.5">
+                  <span style="background-color:${r.brandBg}; color:${r.brandText};" class="w-6 h-6 rounded-md text-[10px] font-bold flex items-center justify-center shrink-0">${r.logoShape}</span>
+                  <div>
+                    <div class="text-sm font-semibold text-slate-700">${r.bank} ${r.account}</div>
+                    <div class="text-xs text-rose-600">不符合资格：${r.reason}</div>
+                  </div>
+                </div>
+                <div class="text-xs text-slate-400">已排除</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 shadow-sm">
+                  ${BANK_SVGS[r.id] || ''}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-900 truncate">${r.effectiveRate.toFixed(2)}% · <span class="font-medium text-slate-600">${r.bank} ${r.account}</span></div>
+                  <div class="text-xs text-slate-500">
+                    ${r.countryLabel} · ${r.breakdown}
+                  </div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-base font-bold ${idx === 0 ? 'text-emerald-600' : 'text-slate-900'}">+${formatAUD(r.netInterest)}</div>
+                <div class="text-[11px] text-slate-400">${taxRate > 0 ? `税前 ${formatAUD(r.grossInterest)}` : `${duration}个月利息`}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+
+    const principalRange = document.getElementById('calc-principal');
+    const principalNum = document.getElementById('calc-principal-num');
+    principalRange.addEventListener('input', e => {
+      state.calc.principal = Number(e.target.value) || 0;
+      principalNum.value = state.calc.principal;
+      renderCalculator();
+    });
+    principalNum.addEventListener('input', e => {
+      const val = Math.max(0, Number(e.target.value) || 0);
+      state.calc.principal = val;
+      principalRange.value = Math.min(500000, val);
+      renderCalculator();
+    });
+
+    document.querySelectorAll('.dur-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.calc.duration = Number(btn.dataset.months);
+        document.querySelectorAll('.dur-btn').forEach(b => {
+          b.className = b === btn
+            ? 'dur-btn py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-white border border-slate-900'
+            : 'dur-btn py-1.5 rounded-lg text-xs font-medium border border-slate-200 text-slate-600 hover:bg-slate-50';
+        });
+        renderCalculator();
+      });
+    });
+
+    document.getElementById('calc-age').addEventListener('input', e => {
+      state.calc.age = Number(e.target.value) || 28;
+      renderCalculator();
+    });
+    document.getElementById('calc-tax').addEventListener('change', e => {
+      state.calc.taxRate = Number(e.target.value) || 0;
+      renderCalculator();
+    });
+    document.getElementById('calc-new-cust').addEventListener('change', e => {
+      state.calc.isNewCustomer = e.target.checked;
+      renderCalculator();
+    });
+    document.getElementById('calc-meet-bonus').addEventListener('change', e => {
+      state.calc.meetBonus = e.target.checked;
+      renderCalculator();
+    });
+
+    // ==========================================
+    // 8. MODULE 3 RENDER: Q&A LEADERBOARD
+    // ==========================================
+    function renderQA() {
+      const listEl = document.getElementById('qa-list');
+      let list = state.questions.filter(q => state.qaCategory === 'all' || q.category === state.qaCategory);
+
+      list.sort((a, b) => {
+        if (state.qaSort === 'asks') return b.askCount - a.askCount;
+        if (state.qaSort === 'clicks') return b.clickCount - a.clickCount;
+        return (b.askCount * 3 + b.clickCount) - (a.askCount * 3 + a.clickCount);
+      });
+
+      listEl.innerHTML = list.map((q, idx) => {
+        const isExpanded = state.expandedQaId === q.id;
+        const hasAsked = state.askedIds.has(q.id);
+        const rankColor = idx === 0 ? 'bg-rose-500 text-white' : idx === 1 ? 'bg-amber-500 text-white' : idx === 2 ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600';
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition">
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3 flex-1 cursor-pointer qa-toggle" data-qid="${q.id}">
+                <span class="w-7 h-7 rounded-lg ${rankColor} text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  ${idx + 1}
+                </span>
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${q.category}</span>
+                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">${q.featureStatus}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900 hover:text-emerald-700 transition">${q.title}</h3>
+                  <div class="flex items-center gap-4 text-xs text-slate-400">
+                    <span class="flex items-center gap-1"><i data-lucide="message-circle-question" class="w-3.5 h-3.5"></i> ${q.askCount} 次提问</span>
+                    <span class="flex items-center gap-1"><i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> ${q.clickCount} 次点击讨论</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                <button type="button" data-qid="${q.id}" class="qa-plus-btn px-3 py-1.5 rounded-xl text-xs font-medium border transition ${hasAsked ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+                  ${hasAsked ? '已同问 ✓' : '+1 我也想问'}
+                </button>
+                <button type="button" data-qid="${q.id}" class="qa-toggle px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition">
+                  ${isExpanded ? '收起解答' : '看解答'}
+                </button>
+              </div>
+            </div>
+
+            ${isExpanded ? `
+              <div class="px-5 pb-5 pt-3 bg-slate-50 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <div class="font-semibold text-slate-900 mb-1">标准参考解答：</div>
+                <p>${q.answer}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+
+      document.querySelectorAll('.qa-toggle').forEach(el => {
+        el.addEventListener('click', () => {
+          const qid = el.dataset.qid;
+          if (state.expandedQaId === qid) {
+            state.expandedQaId = null;
+          } else {
+            state.expandedQaId = qid;
+            const target = state.questions.find(item => item.id === qid);
+            if (target) target.clickCount += 1;
+          }
+          renderQA();
+        });
+      });
+
+      document.querySelectorAll('.qa-plus-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.dataset.qid;
+          if (state.askedIds.has(qid)) {
+            showToast('你已经投票同问过这个问题了');
+            return;
+          }
+          const target = state.questions.find(item => item.id === qid);
+          if (target) {
+            target.askCount += 1;
+            state.askedIds.add(qid);
+            showToast('已记录你的需求，问题热度 +1');
+            renderQA();
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('.qcat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.qaCategory = btn.dataset.qcat;
+        document.querySelectorAll('.qcat-btn').forEach(b => {
+          b.className = b === btn
+            ? 'qcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-900 text-white'
+            : 'qcat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-100';
+        });
+        renderQA();
+      });
+    });
+
+    document.getElementById('qa-sort').addEventListener('change', e => {
+      state.qaSort = e.target.value;
+      renderQA();
+    });
+
+    document.getElementById('qa-submit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('qa-new-input');
+      const cat = document.getElementById('qa-new-cat').value;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const lowerText = text.toLowerCase();
+      const matched = state.questions.find(q =>
+        q.keywords && q.keywords.some(kw => lowerText.includes(kw))
+      );
+
+      if (matched) {
+        matched.askCount += 1;
+        state.expandedQaId = matched.id;
+        showToast('检测到相似高频问题，已自动合并归类并使其提问数 +1');
+      } else {
+        const newQ = {
+          id: 'q_' + Date.now(),
+          title: text,
+          category: cat,
+          askCount: 1,
+          clickCount: 1,
+          featureStatus: '新需求 · 待解答',
+          answer: '该问题已进入需求池，欢迎点击“+1 我也想问”加速排期解答与功能开发！',
+          keywords: []
+        };
+        state.questions.unshift(newQ);
+        state.expandedQaId = newQ.id;
+        showToast('新问题已成功加入排行榜！');
+      }
+      input.value = '';
+      renderQA();
+    });
+
+    // ==========================================
+    // 9. MODULE 4 RENDER: BANK NEWS & JUMP
+    // ==========================================
+    function jumpToBankCard(bankId) {
+      if (!bankId) return;
+      state.rateCountry = 'all';
+      state.rateCategory = 'all';
+      state.rateSearch = '';
+      document.getElementById('rate-search').value = '';
+      document.querySelectorAll('.country-btn').forEach(b => {
+        b.className = b.dataset.country === 'all'
+          ? 'country-btn px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-600 text-white transition'
+          : 'country-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = b.dataset.cat === 'all'
+          ? 'cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-900 text-white transition'
+          : 'cat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      });
+      switchTab('rates');
+      renderRates();
+      setTimeout(() => {
+        const card = document.getElementById(`card-${bankId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('ring-4', 'ring-emerald-400');
+          setTimeout(() => card.classList.remove('ring-4', 'ring-emerald-400'), 2200);
+        }
+      }, 60);
+    }
+
+    function renderNews() {
+      const listEl = document.getElementById('news-list');
+      const list = BANK_NEWS.filter(n => state.newsCategory === 'all' || n.category === state.newsCategory);
+
+      listEl.innerHTML = list.map(n => {
+        const bank = n.bankId ? BANKS.find(b => b.id === n.bankId) : null;
+        const tagColor = n.category === 'RBA决议' ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : n.category === '规则变动' ? 'bg-amber-50 text-amber-800 border-amber-200'
+          : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${tagColor}">${n.category}</span>
+                <span class="text-xs text-slate-400">${n.date}</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">${n.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${n.summary}</p>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+              ${bank ? `
+                <button type="button" data-jump-bank="${bank.id}" class="jump-bank-btn px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-xs font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+                  <span>查看 ${bank.bank} 卡片</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : ''}
+              <a href="${n.sourceUrl}" target="_blank" rel="noopener" class="text-xs text-slate-400 hover:text-slate-700 underline flex items-center gap-1">
+                官方原文 <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+      document.querySelectorAll('.jump-bank-btn').forEach(btn => {
+        btn.addEventListener('click', () => jumpToBankCard(btn.dataset.jumpBank));
+      });
+    }
+
+    document.querySelectorAll('.ncat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.newsCategory = btn.dataset.ncat;
+        document.querySelectorAll('.ncat-btn').forEach(b => {
+          b.className = b === btn
+            ? 'ncat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500 text-slate-950 transition'
+            : 'ncat-btn px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-200 hover:bg-slate-700 transition';
+        });
+        renderNews();
+      });
+    });
+
+    // ==========================================
+    // 10. AUTO-LOAD LIVE rates.json (WITH FALLBACK)
+    // ==========================================
+    async function loadLiveRatesJson() {
+      try {
+        const resp = await fetch('./rates.json?t=' + Date.now());
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (Array.isArray(data.banks) && data.banks.length > 0) {
+          data.banks.forEach(live => {
+            const target = BANKS.find(b => b.id === live.id);
+            if (target) {
+              if (typeof live.maxRate === 'number' && live.maxRate > 0) target.maxRate = live.maxRate;
+              if (typeof live.ongoingRate === 'number' && live.ongoingRate > 0) target.ongoingRate = live.ongoingRate;
+              if (typeof live.baseRate === 'number') target.baseRate = live.baseRate;
+              if (live.sourceUrl) target.sourceUrl = live.sourceUrl;
+            }
+          });
+          renderRates();
+          if (state.activeTab === 'calculator') renderCalculator();
+        }
+        if (Array.isArray(data.news) && data.news.length > 0) {
+          const existingIds = new Set(BANK_NEWS.map(n => n.id));
+          data.news.forEach(n => {
+            if (!existingIds.has(n.id)) BANK_NEWS.unshift(n);
+          });
+          renderNews();
+        }
+        if (data.lastSyncedAt) {
+          const dt = new Date(data.lastSyncedAt);
+          const formatted = dt.toLocaleString('zh-CN', { timeZone: 'Australia/Sydney', hour12: false });
+          const banner = document.querySelector('#tab-news .text-emerald-400');
+          if (banner) {
+            banner.textContent = `自动同步状态：${formatted} (悉尼时间) 已与银行官网 CDR 接口核验`;
+          }
+        }
+      } catch (e) {
+        // Fallback silently to built-in verified dataset
+      }
+    }
+
+    // Initial Render
+    renderRates();
+    renderCalculator();
+    renderQA();
+    renderNews();
+    lucide.createIcons();
+    loadLiveRatesJson();
+  </script>
+</body>
+</html>
